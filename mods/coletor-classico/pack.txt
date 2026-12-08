@@ -1,0 +1,8 @@
+name = Classic Coletor
+name.pt = Coletor clássico
+version = 1
+description = The Coletores walk as they did before update 27: they bump into walls, turn, and bump again. For laughing at the night instead of fearing it. Needs the game from update 27 on.
+description.pt = Os Coletores andam como antes da atualização 27: batem no muro, viram e batem de novo. Para rir da noite em vez de ter medo dela. Precisa do jogo da atualização 27 em diante.
+author = PavioGames
+license = GPL-3.0
+screens = app
