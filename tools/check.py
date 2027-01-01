@@ -38,7 +38,7 @@ def pack_txt(folder, errors):
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
             keys[k.strip()] = v.strip()
-    for k in ("name", "version", "author", "license"):
+    for k in ("name", "version", "author"):
         if not keys.get(k):
             errors.append(f"pack.txt sem '{k}' / pack.txt has no '{k}'")
     return keys

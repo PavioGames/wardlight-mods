@@ -1,156 +1,123 @@
-# Wardlight: mods e pacotes de textura
+# Mods do Wardlight
 
 [English](README.en.md)
 
-Tudo para criar coisas para o Wardlight, à mão ou com uma IA (Claude ou
-outra): os modelos, exemplos, as texturas do jogo como base e um verificador.
+Aqui tem tudo para você criar coisas para o Wardlight: modelos prontos para
+copiar, exemplos que funcionam, as texturas do jogo e uma guia. Dá para começar
+sem saber programar.
+
+> O Wardlight ainda não foi lançado. Hoje ele está com os testadores, e o que
+> está aqui pode crescer a cada atualização.
+
+## O mod é seu
+
+**O mod que você faz é seu. O servidor que você abre é seu.** A PavioGames não é
+dona deles, não pede direito nenhum sobre eles, não precisa aprová-los e não
+pode proibi-los. Você escolhe a licença, o preço e onde publicar.
+
+Por isso eles são também responsabilidade sua. A PavioGames não fez, não revisa
+e não garante mods nem servidores de outras pessoas, e não responde pelo que
+eles fazem, cobram ou mostram. Quem instala um mod ou entra num servidor faz isso
+por escolha própria.
+
+## Por onde começar
+
+| Quero... | Vá para |
+|---|---|
+| fazer o meu primeiro mod | [Seu primeiro mod](#seu-primeiro-mod), logo abaixo |
+| mudar a cara dos blocos | [Pacotes de textura](docs/guia.md#pacotes-de-textura) |
+| ver um mod pronto | [`mods/exemplo/`](mods/exemplo/) |
+| saber tudo que um mod pode usar | [a guia](docs/guia.md) |
+| pedir ajuda a uma IA | mande a ela o link deste repositório; as regras dela estão em [`AGENTS.md`](AGENTS.md) |
+
+**Mod ou pacote de textura?** O pacote só troca imagens. O mod acrescenta coisas:
+blocos, comidas, receitas, sons e regras.
+
+## Seu primeiro mod
+
+Um bolinho de frutas que esquenta quem come. São três arquivos de texto.
+
+1. **Baixe este repositório:** botão verde **Code** → **Download ZIP**.
+2. **Copie a pasta** `mods/modelo/` e chame a cópia de `bolinho`. No `pack.txt`,
+   ponha o nome do mod e o seu.
+3. **No `things.txt`, a comida:**
+
+   ```
+   [item bolinho]
+   name = Berry cake
+   name.pt = Bolinho de frutas
+   kind = food
+   food = 3
+   color = #A04060
+   ```
+
+4. **No `recipes.txt`, como se faz:** três frutinhas, perto de uma fogueira.
+
+   ```
+   berries 3 -> bolinho 1 | near campfire
+   ```
+
+5. **Crie um `init.lua`** com o que acontece ao comer:
+
+   ```lua
+   function on_eat(coisa)
+       if coisa == "bolinho" then
+           blocks.warmth(blocks.warmth() + 1)
+           blocks.say("Quentinho!")
+       end
+   end
+   ```
+
+6. **Compacte a pasta em .zip** e ponha no jogo:
+   - **Celular:** na lista de mundos, **Mods** → **Adicionar .zip**.
+   - **PC:** solte a pasta (sem compactar) na pasta de mods do mundo. A guia diz
+     [onde ela fica](docs/guia.md#onde-os-mods-ficam).
+
+Pronto. Mude os números e veja o que acontece. Se algo der errado, o jogo mostra o
+nome do mod e o erro na tela, e os outros mods continuam.
+
+## Onde publicar
+
+**Onde você quiser:** o seu site, o GitHub, a itch.io. O
+[Nexus Mods](https://help.nexusmods.com/article/104-how-can-i-add-a-new-game-to-nexus-mods)
+e o [CurseForge](https://docs.curseforge.com/docs/getting-started/setting-up-your-game)
+aceitam jogos novos, mas o Wardlight ainda não tem página neles.
+
+**Aqui não guardamos mods de outras pessoas.** Este repositório tem só os nossos
+modelos, exemplos e a guia. Achou um erro neles ou ficou em dúvida?
+[Abra uma issue](https://github.com/PavioGames/wardlight-mods/issues).
+
+Duas dicas para quem publica:
+
+- use só imagens, sons e textos seus, ou que você tem permissão para usar;
+- diga que o mod é seu, e não oficial da PavioGames.
+
+## Para quem instala
+
+Um mod não lê nem apaga arquivos do aparelho, não acessa a internet e não roda
+programas: o jogo foi feito para impedir isso. Mas ele pode mudar bastante o mundo
+em que está. Antes de instalar, copie o mundo, e baixe de quem você confia.
+
+## O que tem em cada pasta
 
 | Pasta | O que tem |
 |---|---|
-| `texturas/` | Pacotes de textura. `modelo/` para copiar; `base/` com as texturas do jogo, já um pacote |
-| `mods/` | Mods: blocos, itens, receitas, sons e scripts. `modelo/` para copiar; `exemplo/` e `exemplo-wasm/` prontos |
-| `nomes.txt` | Os nomes das texturas que um pacote pode trocar |
-| `tools/check.py` | Confere um pacote ou mod antes de pôr no jogo |
+| `mods/modelo/` | um mod vazio, para copiar |
+| `mods/exemplo/` | um bloco, uma comida, receitas e um script em Lua |
+| `mods/exemplo-wasm/` | um script em C, compilado para WebAssembly |
+| `texturas/modelo/` | um pacote vazio, para copiar |
+| `texturas/base/` | texturas do próprio jogo, já em forma de pacote |
+| `texturas/terreno-natural/` | um pacote pronto, em 64×64 |
+| `nomes.txt` | os nomes das texturas que um pacote pode trocar |
+| `tools/check.py` | confere o seu mod ou pacote antes de pôr no jogo |
 
-## Pacote de textura ou mod?
+## Licenças do que está aqui
 
-- **Pacote de textura:** só muda a aparência. São só imagens, então é seguro
-  por natureza. Um mundo ou servidor pode ter vários, e cada jogador escolhe
-  o que usar, ou as texturas do jogo.
-- **Mod:** soma ou troca partes do jogo (blocos, itens, receitas, sons,
-  scripts). Roda no mundo de quem hospeda.
+- **Modelos, exemplos, scripts e ferramentas: [MIT No Attribution](LICENSE).**
+  Copie, mude, venda, sem dar crédito nem pedir nada.
+- **Pacotes de textura em `texturas/`: [CC BY 4.0](LICENSE-ART.md).** Use à
+  vontade, dizendo de quem são.
+- Os pacotes de voz em *Releases* são para o jogo baixar e trazem as licenças deles
+  dentro.
 
-## Fazer um pacote de textura
-
-1. Copie `texturas/modelo/` para `texturas/<nome-do-pacote>/`.
-2. Preencha o `pack.txt`: nome, autor, versão e licença.
-3. Escolha a resolução no `pack.txt`: `resolution = 16`, `32`, `64` ou
-   `128`. Todas as imagens do pacote têm esse tamanho, quadradas.
-4. Para cada desenho que quer trocar, ponha na pasta do pacote um **PNG**
-   com o nome de `nomes.txt` (por exemplo `stone.png`, `grass_top.png`,
-   `kiln_front.png`). O que não estiver no pacote fica com a textura do
-   jogo. Comece pelas de `texturas/base/`. Um bloco de mod usa o nome dele
-   (ou `<nome>_top`, `_side`, `_bottom`).
-5. Rode `python3 tools/check.py texturas/<nome-do-pacote>`.
-6. No jogo: compacte a pasta em .zip e adicione pelo botão **Texturas** do
-   mundo (no PC, a pasta vai ao lado do save).
-
-Um pacote tem só o `pack.txt` e os PNGs (e, se quiser, `README.md` e
-`LICENSE`). Nada de scripts ou blocos novos: isso é mod.
-
-**Resolução e celular:** cada aparelho mostra o pacote até onde a qualidade
-gráfica deixa (Leve até 16, Médio até 32, Bonito a resolução do pacote).
-Um pacote de 128 abre num celular simples, só menos nítido.
-
-**Jogando junto:** os pacotes ficam no mundo de quem hospeda. Quem entra vê a
-lista e escolhe um, ou as texturas do jogo; recebe só as imagens daquele
-pacote, como dado (já reduzidas à qualidade dele), guardadas na memória
-enquanto joga. O pacote próprio de
-quem entra não vale no jogo de outra pessoa. Quem hospeda pode travar num
-pacote só.
-
-> A troca de texturas do jogo e a escolha por jogador estão sendo feitas
-> agora; o formato pode mudar um pouco até sair numa atualização.
-
-## Fazer um mod
-
-1. Copie `mods/modelo/` para `mods/<nome-do-mod>/` e preencha o `pack.txt`.
-2. Veja `mods/exemplo/`: um bloco novo, uma comida, receitas e um script.
-
-| Arquivo | O que é |
-|---|---|
-| `pack.txt` | Nome, autor, versão, licença e descrição |
-| `things.txt` | Blocos e itens novos |
-| `recipes.txt` | Receitas novas, e receitas do jogo tiradas |
-| `textures/` | PNG 16×16 dos blocos novos |
-| `sounds/` | Sons Ogg que trocam ou somam aos do jogo (`sounds/sfx/break.ogg`...) |
-| `init.lua` | Script em Lua |
-| `*.wasm` | Scripts compilados para WebAssembly, de qualquer linguagem |
-
-### things.txt
-
-```
-[block pedra_brilhante]
-name = Glowing stone
-name.pt = Pedra brilhante
-color = #E0C860
-accent = #8A6A20
-texture = textures/pedra_brilhante.png
-light = 1
-tool = pick
-tool_blows = 2
-
-[item queijo]
-name = Cheese
-name.pt = Queijo
-kind = food
-food = 3
-color = #F0D040
-```
-
-Blocos: `texture` (ou `texture.top`, `texture.side`, `texture.bottom`),
-`light` (ilumina como lâmpada), `transparent`, `solid` (0: atravessa),
-`blows` (golpes sem ferramenta; 0: não quebra na mão), `tool` e
-`tool_blows`, `drops` (o que dá ao quebrar, por exemplo `stone 2`). Itens:
-`kind` (`material`, `tool`, `food`, `clothing`) e `food` (de 0 a 10). Os
-dois: `name`, `name.pt`, `color`, `accent`. As coisas do jogo têm nome em
-minúsculas (`planks`, `stone`, `wood`, `stick`, `flint`, `knife`,
-`raw_meat`, `campfire`...). Cabem uns 40 blocos e 6 itens novos por mundo.
-
-### recipes.txt
-
-```
-stone 2, lamp 1 -> pedra_brilhante 2 | tool pick
-berries 3 -> roasted_berries 1 | near campfire
-remove planks
-```
-
-Até duas entradas e uma saída; `tool` pede uma ferramenta, `near` uma
-bancada por perto (`kiln`, `stove`, `campfire`). `remove` tira as receitas
-do jogo que fazem aquela coisa.
-
-### Scripts
-
-Eventos (todos opcionais): `on_start()`, `on_tick(dt)`,
-`on_break(x, y, z, coisa)`, `on_place(x, y, z, coisa)`,
-`on_cut(x, y, z, coisa)`, `on_eat(coisa)`, `on_craft(coisa, quantas)`.
-
-Chamadas (em Lua, `blocks.nome(...)`): `get_block`, `set_block`,
-`get_form`, `set_form`, `player`, `teleport`, `count`, `give`, `take`,
-`health`, `food`, `warmth` (0 a 10), `time` (0 a 1), `day`, `say`,
-`set(ajuste, valor)` (`hunger`, `cold`, `walk`, `jump`) e
-`replace(sistema)` (`hunger` ou `cold`, para o script cuidar). Em
-WebAssembly, veja `mods/exemplo-wasm/src/`.
-
-```lua
-function on_eat(coisa)
-    if coisa == "queijo" then
-        blocks.warmth(blocks.warmth() + 1)
-        blocks.say("Que queijo bom")
-    end
-end
-```
-
-## O que um mod pode e não pode
-
-Dentro do jogo, tudo. Fora do jogo, nada: um mod não lê nem apaga arquivos,
-não acessa a internet e não roda programas. Lua tem só as bibliotecas
-`table`, `string`, `math`, `utf8` e `coroutine`, até 32 MB; WebAssembly, até
-64 MB. Um script que trava para só aquele mod. Mods não trazem shaders.
-
-Quando um mod tem erro, o jogo escreve o motivo no relatório da partida
-(linhas `blocks: [nome do mod] ...`) e os outros mods continuam.
-
-## Mandar para este repositório
-
-Abra um pull request com a sua pasta em `mods/` ou `texturas/`, depois de
-`python3 tools/check.py` passar. Tudo aqui precisa ser original: nada de
-personagens, texturas ou sons de outros jogos ou obras.
-
-## Licenças
-
-- Texturas e sons: **CC BY 4.0** ([LICENSE-ART.md](LICENSE-ART.md)): use à
-  vontade, dando crédito ao autor.
-- Scripts e ferramentas: **GPL-3.0** ([LICENSE](LICENSE)), a mesma do jogo.
-
-Cada `pack.txt` diz o autor e a licença do pacote.
+Nada disso alcança o que é só seu: o seu mod tem a licença que você escolher.

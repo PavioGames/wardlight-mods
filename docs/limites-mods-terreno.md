@@ -1,6 +1,6 @@
 # Wardlight: limites dos mods para terreno
 
-24/11/2026
+24/11/2026. **Estudo antigo:** retrata o jogo daquele dia, e os números já mudaram (a altura do mundo, por exemplo). Para fazer mods hoje, use [a guia](guia.md).
 
 ## Resumo
 

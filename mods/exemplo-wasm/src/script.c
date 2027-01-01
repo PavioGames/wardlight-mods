@@ -1,6 +1,6 @@
 /* The WebAssembly example mod's script, in C. Any language that makes a
  * .wasm file works the same way: import the calls from the module
- * "blocks" and export the events you want (see game/scripts_wasm.c).
+ * "blocks" and export the events you want (see docs/guide.en.md).
  *
  * Build (clang with the wasm32 target, as in the Android NDK):
  *   clang --target=wasm32 -O2 -nostdlib -Wl,--no-entry -Wl,--export-dynamic \
