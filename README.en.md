@@ -1,77 +1,123 @@
-# Wardlight: mods and texture packs
+# Wardlight mods
 
 [Português](README.md)
 
-Everything to make things for Wardlight, by hand or with an AI (Claude or
-another): templates, examples, the game's textures as a base, and a checker.
+Everything you need to make things for Wardlight: templates to copy, examples
+that work, the game's textures and a guide. You can start without knowing how to
+program.
+
+> Wardlight is not released yet. Today it is with its testers, and what is here
+> may grow with each update.
+
+## The mod is yours
+
+**The mod you make is yours. The server you open is yours.** PavioGames does not
+own them, claims no rights over them, does not need to approve them and cannot
+forbid them. You choose the licence, the price and where to publish.
+
+That also makes them your responsibility. PavioGames did not make, does not review
+and does not guarantee other people's mods or servers, and is not responsible for
+what they do, charge or show. Whoever installs a mod or joins a server does so by
+their own choice.
+
+## Where to start
+
+| I want to... | Go to |
+|---|---|
+| make my first mod | [Your first mod](#your-first-mod), just below |
+| change how blocks look | [Texture packs](docs/guide.en.md#texture-packs) |
+| see a finished mod | [`mods/exemplo/`](mods/exemplo/) |
+| know everything a mod may use | [the guide](docs/guide.en.md) |
+| ask an AI for help | send it this repository's link; its rules are in [`AGENTS.md`](AGENTS.md) |
+
+**Mod or texture pack?** A pack only changes pictures. A mod adds things: blocks,
+foods, recipes, sounds and rules.
+
+## Your first mod
+
+A berry cake that warms whoever eats it. It takes three text files.
+
+1. **Download this repository:** the green **Code** button → **Download ZIP**.
+2. **Copy the folder** `mods/modelo/` and name the copy `cake`. In `pack.txt`, put
+   the mod's name and yours.
+3. **In `things.txt`, the food:**
+
+   ```
+   [item berry_cake]
+   name = Berry cake
+   name.pt = Bolinho de frutas
+   kind = food
+   food = 3
+   color = #A04060
+   ```
+
+4. **In `recipes.txt`, how it is made:** three berries, near a campfire.
+
+   ```
+   berries 3 -> berry_cake 1 | near campfire
+   ```
+
+5. **Create an `init.lua`** with what happens on eating it:
+
+   ```lua
+   function on_eat(thing)
+       if thing == "berry_cake" then
+           blocks.warmth(blocks.warmth() + 1)
+           blocks.say("So warm!")
+       end
+   end
+   ```
+
+6. **Zip the folder** and put it in the game:
+   - **Phone:** in the list of worlds, **Mods** → **Add a .zip**.
+   - **PC:** drop the folder (not zipped) in the world's mods folder. The guide says
+     [where it is](docs/guide.en.md#where-mods-live).
+
+That is it. Change the numbers and see what happens. If something goes wrong, the
+game shows the mod's name and the error on screen, and the other mods go on.
+
+## Where to publish
+
+**Wherever you like:** your own site, GitHub, itch.io.
+[Nexus Mods](https://help.nexusmods.com/article/104-how-can-i-add-a-new-game-to-nexus-mods)
+and [CurseForge](https://docs.curseforge.com/docs/getting-started/setting-up-your-game)
+take new games, but Wardlight has no page on them yet.
+
+**We do not keep other people's mods here.** This repository holds only our own
+templates, examples and guide. Found a mistake in them, or have a question?
+[Open an issue](https://github.com/PavioGames/wardlight-mods/issues).
+
+Two tips for whoever publishes:
+
+- use only pictures, sounds and texts that are yours or that you may use;
+- say the mod is yours, not an official one from PavioGames.
+
+## For whoever installs
+
+A mod reads and deletes no files on your device, reaches no network and runs no
+programs: the game is built to prevent it. But it can change the world it is in a
+lot. Before installing, copy the world, and download from people you trust.
+
+## What each folder holds
 
 | Folder | What it holds |
 |---|---|
-| `texturas/` | Texture packs. `modelo/` to copy; `base/` with the game's textures, already a pack |
-| `mods/` | Mods: blocks, items, recipes, sounds and scripts. `modelo/` to copy; `exemplo/` and `exemplo-wasm/` ready to run |
-| `nomes.txt` | The names of the textures a pack may replace |
-| `tools/check.py` | Checks a pack or mod before it goes into the game |
+| `mods/modelo/` | an empty mod, to copy |
+| `mods/exemplo/` | a block, a food, recipes and a Lua script |
+| `mods/exemplo-wasm/` | a script in C, compiled to WebAssembly |
+| `texturas/modelo/` | an empty texture pack, to copy |
+| `texturas/base/` | textures from the game itself, already a pack |
+| `texturas/terreno-natural/` | a finished pack, at 64×64 |
+| `nomes.txt` | the names of the textures a pack may replace |
+| `tools/check.py` | checks your mod or pack before it goes into the game |
 
-## Texture pack or mod?
+## Licences of what is here
 
-- **Texture pack:** changes only the look. It is pictures only, so it is safe
-  by nature. A world or server may have several, and each player chooses one,
-  or the game's own textures.
-- **Mod:** adds or changes parts of the game (blocks, items, recipes, sounds,
-  scripts). It runs in the host's world.
+- **Templates, examples, scripts and tools: [MIT No Attribution](LICENSE).** Copy,
+  change, sell, with no credit and nothing to ask.
+- **Texture packs in `texturas/`: [CC BY 4.0](LICENSE-ART.md).** Use them freely,
+  saying whose they are.
+- The voice packages in *Releases* are for the game to download and carry their own
+  licences inside.
 
-## Making a texture pack
-
-1. Copy `texturas/modelo/` to `texturas/<pack-name>/`.
-2. Fill in `pack.txt`: name, author, version and license.
-3. Choose the resolution in `pack.txt`: `resolution = 16`, `32`, `64` or
-   `128`. Every picture in the pack is that size, square.
-4. For each drawing you change, put a **PNG** in the pack's folder named as
-   in `nomes.txt` (`stone.png`, `grass_top.png`, `kiln_front.png`...). What
-   the pack leaves out keeps the game's texture. Start from
-   `texturas/base/`. A mod's block uses its own name (or `_top`, `_side`,
-   `_bottom`).
-5. Run `python3 tools/check.py texturas/<pack-name>`.
-6. In the game: zip the folder and add it with the world's **Textures**
-   button (on PC, the folder goes beside the save).
-
-A pack holds only `pack.txt` and the PNGs (and, if you like, `README.md` and
-`LICENSE`). No scripts and no new blocks: that is a mod.
-
-**Resolution and phones:** each device shows the pack as far as its graphics
-quality allows (Light up to 16, Medium up to 32, Fine the pack's own). A
-128 pack opens on a simple phone, only less sharp.
-
-**Playing together:** packs live in the host's world. Whoever joins sees the
-list and picks one, or the game's textures, and receives only that pack's
-pictures, as data, kept in memory while playing. A joining player's own pack
-does not apply in someone else's game. The host may lock it to one pack.
-
-> Replacing the game's textures and choosing per player are being built now;
-> the format may change a little until an update ships them.
-
-## Making a mod
-
-Copy `mods/modelo/` to `mods/<mod-name>/`, fill in `pack.txt`, and see
-`mods/exemplo/`: a new block, a food, recipes and a script. The files
-(`things.txt`, `recipes.txt`, `textures/`, `sounds/`, `init.lua`, `*.wasm`),
-every key, the script events and calls are described in [README.md](README.md),
-with the same names in both languages.
-
-## What a mod can and cannot do
-
-Anything inside the game; nothing outside it: a mod reads and deletes no
-files, reaches no network and runs no programs. Lua gets only `table`,
-`string`, `math`, `utf8` and `coroutine`, up to 32 MB; WebAssembly up to
-64 MB. A script that hangs stops only that mod. Mods carry no shaders.
-
-## Sending to this repository
-
-Open a pull request with your folder in `mods/` or `texturas/` once
-`python3 tools/check.py` passes. Everything here must be original: no
-characters, textures or sounds from other games or works.
-
-## Licenses
-
-- Textures and sounds: **CC BY 4.0** ([LICENSE-ART.md](LICENSE-ART.md)).
-- Scripts and tools: **GPL-3.0** ([LICENSE](LICENSE)), the game's own.
+None of this reaches what is yours alone: your mod has the licence you choose.

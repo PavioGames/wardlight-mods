@@ -1,5 +1,5 @@
 -- The example mod's script. Every function here is optional; blocks.* is
--- the game (see game/scripts.c for the full list).
+-- the game (the full list is in docs/guide.en.md).
 
 local cozy = 0
 

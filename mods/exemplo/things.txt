@@ -1,4 +1,4 @@
-# Coisas novas. Todas as chaves estão no README.md. / New things; every key is in README.en.md.
+# Coisas novas. Todas as chaves estão em docs/guia.md. / New things; every key is in docs/guide.en.md.
 
 [block glow_stone]
 name = Glowing stone
